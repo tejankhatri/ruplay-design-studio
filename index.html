@@ -13,10 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+
   <style>
     :root{--rp-paper:#eeeae2;--rp-ink:#24251f;--rp-muted:#77766e;--rp-line:rgba(36,37,31,.19);--rp-accent:#9b8064}
     *{box-sizing:border-box}
+    .skip-link{position:absolute;left:-9999px;top:12px;z-index:20;background:#eeeae2;color:#24251f;padding:12px}.skip-link:focus{left:12px}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--rp-paper);color:var(--rp-ink);font-family:"DM Sans",sans-serif}
     a{color:inherit}
@@ -24,10 +25,11 @@
     .rp-topline{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--rp-line);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rp-muted)}
     .rp-topline span:last-child{display:flex;gap:22px}
     .rp-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-    .rp-brand img{display:block;width:58px;height:58px;object-fit:contain}
+    .rp-brand{display:flex;align-items:center;min-width:58px;min-height:58px;text-decoration:none}.rp-brand img{display:block;width:58px;height:58px;object-fit:contain}.rp-brand--fallback:after{content:"RUPLAY";font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.04em}
     .rp-links{display:flex;gap:clamp(18px,3vw,42px);align-items:center}
     .rp-links a,.rp-menu a{text-decoration:none;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
     .rp-links a:hover,.rp-menu a:hover{color:var(--rp-accent)}
+    .rp-mobile-menu{display:none}.rp-mobile-menu summary{cursor:pointer;list-style:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.rp-mobile-menu summary::-webkit-details-marker{display:none}
     .rp-nav-cta{border:1px solid var(--rp-ink);padding:13px 18px;text-decoration:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
     .rp-hero{padding:28px 0 72px}
     .rp-hero-meta{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rp-muted)}
@@ -82,7 +84,7 @@
       .rp-shell{width:min(100% - 36px,1380px)}
       .rp-topline{font-size:8px}.rp-topline span:last-child{display:none}
       .rp-nav{padding:14px 0}.rp-brand img{width:49px;height:49px}
-      .rp-links{display:none}.rp-nav-cta{padding:11px 12px;font-size:9px}
+      .rp-links{display:none}.rp-mobile-menu{display:block;position:relative}.rp-mobile-menu>div{position:absolute;right:0;top:calc(100% + 14px);z-index:5;min-width:190px;padding:18px;background:var(--rp-paper);border:1px solid var(--rp-line);display:grid;gap:18px}.rp-mobile-menu a{font-size:10px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none}.rp-nav-cta{padding:11px 12px;font-size:9px}
       .rp-hero{padding:12px 0 42px}.rp-hero-meta{font-size:8px}
       .rp-hero-frame{height:690px;min-height:unset}
       .rp-hero-image{object-position:58% center}
@@ -112,8 +114,9 @@
   <header class="rp-shell">
     <div class="rp-topline"><span>Architecture · Interior Design · Turnkey</span><span><span>Ahmedabad, India</span><span>Est. 2026</span></span></div>
     <nav class="rp-nav" aria-label="Primary navigation">
-      <a class="rp-brand" href="index.html" aria-label="RUPLAY Design Studio home"><img src="assets/logo/Nord.jpg" alt="RUPLAY Design Studio logo" width="58" height="58"></a>
+      <a class="rp-brand" href="index.html" aria-label="RUPLAY Design Studio home"><img src="assets/logo/Nord.jpg" alt="RUPLAY Design Studio logo" width="58" height="58" onerror="this.hidden=true;this.parentElement.classList.add('rp-brand--fallback')"></a>
       <div class="rp-links"><a href="index.html" aria-current="page">Home</a><a href="portfolio.html">Works</a><a href="services.html">Services</a><a href="about.html">Studio</a><a href="contact.html">Contact</a></div>
+      <details class="rp-mobile-menu"><summary>Menu +</summary><div><a href="index.html">Home</a><a href="portfolio.html">Works</a><a href="services.html">Services</a><a href="about.html">Studio</a><a href="contact.html">Contact</a></div></details>
       <a class="rp-nav-cta" href="contact.html">Start a project ↗</a>
     </nav>
   </header>
@@ -141,12 +144,12 @@
     </section>
 
     <section class="rp-shell rp-section" aria-labelledby="work-heading">
-      <div class="rp-work-head"><div><span class="rp-label">02 / Selected Work</span><h2 class="rp-heading" id="work-heading">Spaces with a point of view.</h2></div><a class="rp-text-link" href="portfolio.html">View all works <span>↗</span></a></div>
+      <div class="rp-work-head"><div><span class="rp-label">02 / Design Language</span><h2 class="rp-heading" id="work-heading">Spaces, materials and light.</h2></div><a class="rp-text-link" href="portfolio.html">Explore the portfolio <span>↗</span></a></div>
       <div class="rp-work-grid">
-        <figure class="rp-project"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Contemporary living space with layered neutral materials" loading="lazy"><figcaption><strong>Residential Spaces</strong><span>Living · Material · Detail</span></figcaption></figure>
-        <figure class="rp-project"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Minimal interior architecture with warm timber and soft daylight" loading="lazy"><figcaption><strong>Spatial Studies</strong><span>Light · Form · Function</span></figcaption></figure>
+        <figure class="rp-project"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Contemporary living space with layered neutral materials" loading="lazy"><figcaption><strong>Light &amp; Volume</strong><span>Atmosphere · Proportion</span></figcaption></figure>
+        <figure class="rp-project"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Minimal interior architecture with warm timber and soft daylight" loading="lazy"><figcaption><strong>Material &amp; Texture</strong><span>Surface · Tone · Detail</span></figcaption></figure>
       </div>
-      <div class="rp-project-copy"><p>Every project begins with its own context. Explore our portfolio for a closer look at the spaces, studies and details taking shape at RUPLAY.</p></div>
+      <div class="rp-project-copy"><p>These editorial images set the mood for the studio’s design language. For completed work and project-specific photography, explore the portfolio.</p></div>
     </section>
 
     <section class="rp-shell rp-section" aria-labelledby="services-heading">
@@ -181,8 +184,6 @@
     <div class="rp-footer-bottom"><span>© <span id="footer-year">2026</span> RUPLAY Design Studio</span><span>Architecture · Interiors · Spatial Design</span></div>
   </footer>
   <script>document.getElementById("footer-year").textContent=new Date().getFullYear();</script>
-  <script src="js/projects-data.js" defer></script>
-  <script src="js/main.js" defer></script>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script>if(window.netlifyIdentity){window.netlifyIdentity.on("init",function(user){if(!user){window.netlifyIdentity.on("login",function(){document.location.href="/admin/";});}});}</script>
 </body>
